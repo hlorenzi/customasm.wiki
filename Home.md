@@ -1,1 +1,1 @@
-Welcome to the customasm wiki!
+[Definition File Format](../Definition-File)
