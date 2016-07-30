@@ -1,4 +1,3 @@
-# Definition File
 The file starts with a list of configuration directives, one per line.
 The possible directives are:
 
