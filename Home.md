@@ -1,1 +1,1 @@
-[Definition File Format](../Definition-File)
+[Definition File Format](Definition-File)
