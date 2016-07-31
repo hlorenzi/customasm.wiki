@@ -75,7 +75,7 @@ Rule | Used as | Output
 
 load r1, {value: u8}  -> 8'0x10 value
 load r2, {value: u8}  -> 8'0x11 value
-load r2, {value: u16} -> 8'0x12 value[15:8] value[7:0]
+load r2, {value: u16} -> 8'0x12 value[7:0] value[15:8]
 add  r1, {value: u8}  -> 8'0x20 value
 inc  r1               -> 8'0x30
 jump {address: u32}   -> 8'0x40 address
