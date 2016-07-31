@@ -18,12 +18,12 @@ will assume this will be the final size.
 
 ---
 
-Then comes a list of instruction-matching rules. The assembler will
+Then comes a list of instruction-matching rules, one per line. The assembler will
 select the first rule that matches the source-code instruction,
 according to the *pattern*, and output the bits defined by the *production*.
 
 ```
-<rule> ::= <pattern> "->" <production> ";"
+<rule> ::= <pattern> "->" <production>
 <pattern> ::= (<token> | <parameter>)+
 <token> ::= <identifier> | <punctuation>
 <parameter> ::= "{" <name> ":" <type> "}"
@@ -59,13 +59,13 @@ With ```.align 8```:
 
 Rule | Used as | Output
 -----|---------|--------
-```load {a: u8} -> 8'0x55 a;``` | ```load 0xff``` | ```0x55 0xff```
-```load #{a: u8} -> 8'0x55 a;``` | ```load #0xff``` | ```0x55 0xff```
-```mov {a: u8} -> 8'0x77 a;``` | ```mov 0xff``` | ```0x77 0xff```
-```mov {a: u16} -> 8'0x77 a;``` | ```mov 0x1234``` | ```0x77 0x12 0x34```
-```mov {a: u16} -> 8'0x77 a[15:8];``` | ```mov 0x1234``` | ```0x77 0x12```
-```mov {a: u16} -> 8'0x77 a[15:8] a[7:0];``` | ```mov 0x1234``` | ```0x77 0x12 0x34```
-```mov {a: u16} -> 8'0x77 a[7:0] a[15:8];``` | ```mov 0x1234``` | ```0x77 0x34 0x12```
+```load {a: u8} -> 8'0x55 a``` | ```load 0xff``` | ```0x55 0xff```
+```load #{a: u8} -> 8'0x55 a``` | ```load #0xff``` | ```0x55 0xff```
+```mov {a: u8} -> 8'0x77 a``` | ```mov 0xff``` | ```0x77 0xff```
+```mov {a: u16} -> 8'0x77 a``` | ```mov 0x1234``` | ```0x77 0x12 0x34```
+```mov {a: u16} -> 8'0x77 a[15:8]``` | ```mov 0x1234``` | ```0x77 0x12```
+```mov {a: u16} -> 8'0x77 a[15:8] a[7:0]``` | ```mov 0x1234``` | ```0x77 0x12 0x34```
+```mov {a: u16} -> 8'0x77 a[7:0] a[15:8]``` | ```mov 0x1234``` | ```0x77 0x34 0x12```
 
 # Full Examples
 
@@ -73,21 +73,21 @@ Rule | Used as | Output
 .align 8
 .address 32
 
-load r1, {value: u8}  -> 8'0x10 value;
-load r2, {value: u8}  -> 8'0x11 value;
-load r2, {value: u16} -> 8'0x12 value[15:8] value[7:0];
-add  r1, {value: u8}  -> 8'0x20 value;
-inc  r1               -> 8'0x30;
-jump {address: u32}   -> 8'0x40 address;
+load r1, {value: u8}  -> 8'0x10 value
+load r2, {value: u8}  -> 8'0x11 value
+load r2, {value: u16} -> 8'0x12 value[15:8] value[7:0]
+add  r1, {value: u8}  -> 8'0x20 value
+inc  r1               -> 8'0x30
+jump {address: u32}   -> 8'0x40 address
 ```
 
 ```
 .align 3
 .address 6
 
-lda #{value: u3}   -> 3'0b001 value;
-ldx #{value: u3}   -> 3'0b010 value;
-sta  {address: u6} -> 3'0b011 address;
-nop                -> 3'0b110;
-halt               -> 3'0b111;
+lda #{value: u3}   -> 3'0b001 value
+ldx #{value: u3}   -> 3'0b010 value
+sta  {address: u6} -> 3'0b011 address
+nop                -> 3'0b110
+halt               -> 3'0b111
 ```
