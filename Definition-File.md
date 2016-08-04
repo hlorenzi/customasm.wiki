@@ -28,7 +28,6 @@ according to the *pattern*, and output the bits defined by the *production*.
 <token> ::= <identifier> | <punctuation>
 <parameter> ::= "{" <name> ":" <type> "}"
 <production> ::= <expression>+
-<literal> ::= <bit_num> "'" <value>
 ```
 
 The *pattern* is a sequence of either tokens or parameters.  
@@ -36,8 +35,8 @@ The *pattern* is a sequence of either tokens or parameters.
 its exact representation in the source-code.  
 - A *parameter* takes a variable expression in the source-code and passes its evaluated value
 to the *production*.  
-The type of a *parameter* can currently only be of format ```uX``` where X is any bit size. The
-evaluated value must fit into this size for the rule to be a match.
+The *type* of a *parameter* can currently only be of format ```uX``` where X is any bit size. The
+evaluated argument must fit into this size for the rule to be a match.
 
 The *production* is a sequence of expressions. Currently, an expression may contain:
 - A literal, which is a bit string of explicit size that is copied verbatim to the output.
