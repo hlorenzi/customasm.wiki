@@ -27,9 +27,8 @@ according to the *pattern*, and output the bits defined by the *production*.
 <pattern> ::= (<token> | <parameter>)+
 <token> ::= <identifier> | <punctuation>
 <parameter> ::= "{" <name> ":" <type> "}"
-<production> ::= (<literal> | <argument>)+
+<production> ::= <expression>+
 <literal> ::= <bit_num> "'" <value>
-<argument> ::= <name> ("[" <rightmost_bit> ":" <leftmost_bit> "]")?
 ```
 
 The *pattern* is a sequence of either tokens or parameters.  
@@ -40,13 +39,13 @@ to the *production*.
 The type of a *parameter* can currently only be of format ```uX``` where X is any bit size. The
 evaluated value must fit into this size for the rule to be a match.
 
-The *production* is a sequence of either literals or arguments.
-- A *literal* is a bit string of explicit size that is copied verbatim to the output.
-It is commonly used for opcodes. It is specified as a bit number, a single quote, and the value.
+The *production* is a sequence of expressions. Currently, an expression may contain:
+- A literal, which is a bit string of explicit size that is copied verbatim to the output.
+It is commonly used for opcodes. It is specified as a bit size, a single quote, and the value.
 For example, ```16'255``` specifies a value of 16 bits with the value 0x00ff.
-- An *argument* is the name of a pattern parameter. Its evaluated value is copied to the output.
-Optionally, a bit slice can be specified after the name, so that only a subsequence of bits
-from its value is copied.
+- An argument, which is the name of a pattern parameter. Its evaluated value is copied to the output.
+A bit slice must be specified after the name, to make explicit the number of bits copied to the output.
+See below for examples.
 
 # Notes
 - Since the assembler will select the first rule with a matching pattern, if you'd like to have
@@ -59,10 +58,11 @@ With ```.align 8```:
 
 Rule | Used as | Output
 -----|---------|--------
-```load {a: u8} -> 8'0x55 a``` | ```load 0xff``` | ```0x55 0xff```
-```load #{a: u8} -> 8'0x55 a``` | ```load #0xff``` | ```0x55 0xff```
-```mov {a: u8} -> 8'0x77 a``` | ```mov 0xff``` | ```0x77 0xff```
-```mov {a: u16} -> 8'0x77 a``` | ```mov 0x1234``` | ```0x77 0x12 0x34```
+```load {a: u8} -> 8'0x55 a[7:0]``` | ```load 0xff``` | ```0x55 0xff```
+```load #{a: u8} -> 8'0x55 a[7:0]``` | ```load #0xff``` | ```0x55 0xff```
+```mov {a: u8} -> 8'0x77 a[7:0]``` | ```mov 0xff``` | ```0x77 0xff```
+```mov {a: u8} -> 8'0x77 a[15:0]``` | ```mov 0xff``` | ```0x77 0x00 0xff```
+```mov {a: u16} -> 8'0x77 a[15:0]``` | ```mov 0x1234``` | ```0x77 0x12 0x34```
 ```mov {a: u16} -> 8'0x77 a[15:8]``` | ```mov 0x1234``` | ```0x77 0x12```
 ```mov {a: u16} -> 8'0x77 a[15:8] a[7:0]``` | ```mov 0x1234``` | ```0x77 0x12 0x34```
 ```mov {a: u16} -> 8'0x77 a[7:0] a[15:8]``` | ```mov 0x1234``` | ```0x77 0x34 0x12```
@@ -73,21 +73,21 @@ Rule | Used as | Output
 .align 8
 .address 32
 
-load r1, {value: u8}  -> 8'0x10 value
-load r2, {value: u8}  -> 8'0x11 value
+load r1, {value: u8}  -> 8'0x10 value[7:0]
+load r2, {value: u8}  -> 8'0x11 value[7:0]
 load r2, {value: u16} -> 8'0x12 value[7:0] value[15:8]
-add  r1, {value: u8}  -> 8'0x20 value
+add  r1, {value: u8}  -> 8'0x20 value[7:0]
 inc  r1               -> 8'0x30
-jump {address: u32}   -> 8'0x40 address
+jump {address: u32}   -> 8'0x40 address[31:0]
 ```
 
 ```
 .align 3
 .address 6
 
-lda #{value: u3}   -> 3'0b001 value
-ldx #{value: u3}   -> 3'0b010 value
-sta  {address: u6} -> 3'0b011 address
+lda #{value: u3}   -> 3'0b001 value[2:0]
+ldx #{value: u3}   -> 3'0b010 value[2:0]
+sta  {address: u6} -> 3'0b011 address[5:0]
 nop                -> 3'0b110
 halt               -> 3'0b111
 ```
