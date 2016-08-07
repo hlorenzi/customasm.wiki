@@ -8,7 +8,7 @@ refers to bit number 0x800 in the output bit-string.
 This is usually the case for processors with 8-bit bytes. 
 Also, this is the bit alignment all rule productions must satisfy,
 i.e. all instruction boundaries must respect this alignment.
-So, if ```.align 8```, valid instruction sizes are 8, 16, 24, and so on.
+So, if ```.align 8```, valid instruction sizes are 8 bits, 16 bits, 24 bits, and so on.
 
 ---
 
