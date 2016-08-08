@@ -20,20 +20,30 @@ according to the *pattern*, and output the bits defined by the *production*.
 <rule> ::= <pattern> "->" <production>
 <pattern> ::= (<token> | <parameter>)+
 <token> ::= <identifier> | <punctuation>
-<parameter> ::= "{" <name> (":" <expression>)? "}"
+<parameter> ::= "{" <name> "!"? (":" <expression>)? "}"
 <production> ::= <expression>+
 ```
 
-The *pattern* is a sequence of either tokens or parameters.  
-- A *token* is any alphanumeric identifier or punctuation and matches
-its exact representation in the source-code.  
-- A *parameter* takes a variable expression and can be used in
-the production. A parameter takes an optional constraint expression,
-that must be satisfied for the rule to match. Use a single underscore
-as the variable name inside the constraint expression.
-For example, ```{a: _ <= 0xff}``` will match any value of 8 bits or less.
-If no constraint is specified, any value will be accepted. This must
-be used if unresolved labels are to be used as an argument.
+The *pattern* is a sequence of either tokens or parameters, separated by a space.  
+- A *token* is any alphanumeric identifier or punctuation and only
+exact matches will be accepted during assembly. This is useful for
+instruction names and disambiguating punctuation.  
+For example, ```add``` or ```#```.
+- A *parameter* indicates that a variable expression will be accepted
+at that spot during assembly. It is written as ```{param_name}```.  
+    - There can be an optional constraint expression after the
+      parameter name, like ```{param_name: constraint}```. In this case,
+      the rule will only match if the expression given satisfies the
+      constraint. Use an underscore as the expression value inside
+      the constraint, like ```{param_name: _ <= 0xff}```. If the given
+      expression is unresolved at assembly time, such as when using
+      a label that will only be defined later, the rule is selected
+      regardless.
+    - The parameter name may be followed by an
+      exclamation mark to indicate that only resolved expressions will
+      be accepted during assembly, like ```{param_name!}```. 
+      This can be combined with constraint expressions, like
+      ```{param_name! : _ <= 0xff}```.
 
 The *production* is a sequence of expressions that will be output.
 It must have a fixed bit width.
