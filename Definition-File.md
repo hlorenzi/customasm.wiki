@@ -48,7 +48,8 @@ at that spot during assembly. It is written as ```{param_name}```.
       the constraint, like ```{param_name: _ <= 0xff}```.
     - If the given expression cannot be resolved on the first pass, such as
       when using a label that will only be defined later, the rule is
-      selected regardless of constraint. This can be avoided by placing an
+      selected regardless of constraint, and it is only used to verify
+      the argument on the second pass. This can be avoided by placing an
       exclamation mark after the parameter name, like ```{param_name!}```
       or ```{param_name! : _ <= 0xff}```. Parameters with an
       exclamation mark will only match if the expression can be
