@@ -55,7 +55,7 @@ at that spot during assembly. It is written as ```{param_name}```.
       resolved on the first pass. This is useful to create a list of similar
       instructions differing only in parameter constraints, for the
       purpose of selecting, for example, the instruction with smallest
-      output size (see [Cascading Example](#Cascading Example)).
+      output size (see [Cascading Example](#cascading-example)).
 
 ### Rule Production
 
