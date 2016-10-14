@@ -1,5 +1,132 @@
+# Definition File Format
+
+## Directives
+
+The file starts with a list of configuration directives, one per line.
+The currently available directives are:
+
+- ```#align <bit_num>```  
+Sets the number of bits in a byte for the target machine.  
+For example, ```#align 8``` is the usual configuration for
+most modern CPUs.  
+Memory addresses are counted in bytes, so, with 8-bit bytes,
+address 0x01 actually refers to the bits 8 through 15 in
+memory, inclusive.  
+Machine instructions must be aligned to a byte boundary,
+hence the directive's name. So, with 8-bit bytes, valid
+instruction sizes are 8 bits, 16 bits, 24 bits, and so on.
+
+## Rules
+
+The first line not starting with a ```#``` begins the list of rules.  
+A rule defines a valid mnemonic for the target machine, and its
+respective binary representation.
+Rules are written as ```pattern -> production```, one per line.
+
+### Pattern
+
+The pattern part of a rule defines its mnemonic. It may consist of
+text, punctuation, and/or argument expressions (that will be
+specified by the programmer when invoking the mnemonic).  
+The pattern is written as a sequence of tokens separated by spaces.  
+- For text and punctuation, just write it out verbatim.
+- For argument expressions, write it as ```{x}```, with ```x```
+substituted for any other desired name. If there is more than one
+argument, give each one a unique name. This name will be used
+in the rule's binary representation to refer to its value.
+- Arguments can be given a constraint that, if not
+satisfied, will produce an error and abort assembly. Specify it
+by adding a colon followed by the constraint after the argument
+name, like ```{x: constraint}```. Use ```_``` for the argument's
+value, and make sure the constraint expression returns a boolean,
+like ```{x: _ >= 0 && _ <= 0xff}```. You may use [predefined
+variables](#predefined-variables) in the constraint expression.
+
+### Production
+
+The production part of a rule defines its binary representation.
+It consists of a sequence of expressions separated by spaces.  
+The binary representation must have a fixed number of bits.  
+- For literals (like fixed opcodes), use explicitly-sized literals:
+the size in bits, followed by a single quote, followed by the value, like ```8'0x05```.
+- For user-entered expressions, use a bit slice:
+the expression name followed by two numbers inside brackets, like ```abc[y:x]```.
+```x``` and ```y``` define the rightmost and the leftmost 0-based bit index
+of the value that will be selected, counting from the least significant bit.
+For example, if ```abc = 0xbbaa```, then ```abc[7:0] = 0xaa``` and ```abc[15:8] = 0xbb```.
+- More complex expressions can also be evaluated; just end it off with an
+explicit bit slice, like ```(abc + 0xff)[7:0]```.
+- You may use [predefined variables](#predefined-variables) in expressions.
+
+### Predefined Variables
+
+The following predefined variables can be used in either argument constraints
+or production expressions:
+- ```pc```  
+The address of the current instruction, or, in other words, the
+value of the program counter when it reaches the current instruction.
+Use it like ```{x: _ + pc <= 0xff}``` or ```(x - pc + 1)[7:0]```.
+
+### Rule Cascading
+
+For the purposes of automatically selecting the best binary
+representation for a given mnemonic (e.g. when there are short
+forms for commonly used arguments), one can use rule cascading.
+Write an exclamation mark after the argument name to indicate
+that the rule will only be selected if the argument satisfies
+the constraint; otherwise, the next rules will be tried instead.
+For example, one can write:
+
 ```
-.align 8
+#align 8
+
+mov {value!: _ <=     0xff} -> 8'0x10 value[ 7:0]
+mov {value!: _ <=   0xffff} -> 8'0x11 value[15:0]
+mov {value : _ <= 0xffffff} -> 8'0x12 value[23:0]
+```
+
+This will select the best fitting representation according to
+the argument value. The last rule has no exclamation mark and
+thus it is selected when the previous rules fail, or if the
+argument value cannot be determined immediately (e.g. when
+a label that will only be defined later is used).  
+Since it is impossible to force the use of a certain cascading
+rule, it is recommended to specify unambiguous rules for all
+forms, like:
+
+```
+#align 8
+
+mov.b {value: _ <=     0xff} -> 8'0x10 value[ 7:0]
+mov.w {value: _ <=   0xffff} -> 8'0x11 value[15:0]
+mov.t {value: _ <= 0xffffff} -> 8'0x12 value[23:0]
+
+mov {value!: _ <=     0xff} -> 8'0x10 value[ 7:0]
+mov {value!: _ <=   0xffff} -> 8'0x11 value[15:0]
+mov {value : _ <= 0xffffff} -> 8'0x12 value[23:0]
+```
+
+### Rule Examples
+
+With ```#align 8```:
+
+Rule | Used as | Output
+-----|---------|--------
+```load {x} -> 8'0x55 x[7:0]``` | ```load 0xff``` | ```0x55 0xff```
+```load #{x} -> 8'0x55 x[7:0]``` | ```load #0xff``` | ```0x55 0xff```
+```load.b {x} -> 8'0x55 x[7:0]``` | ```load.b 0xff``` | ```0x55 0xff```
+```mov {a} -> 8'0x77 a[7:0]``` | ```mov 0xff``` | ```0x77 0xff```
+```mov {a} -> 8'0x77 a[15:0]``` | ```mov 0xff``` | ```0x77 0x00 0xff```
+```mov {a} -> 8'0x77 a[15:0]``` | ```mov 0x1234``` | ```0x77 0x12 0x34```
+```mov {a} -> 8'0x77 a[15:8]``` | ```mov 0x1234``` | ```0x77 0x12```
+```mov {a} -> 8'0x77 a[15:8] a[7:0]``` | ```mov 0x1234``` | ```0x77 0x12 0x34```
+```mov {a} -> 8'0x77 a[7:0] a[15:8]``` | ```mov 0x1234``` | ```0x77 0x34 0x12```
+```jmp {a} -> 8'0x99 (a + 2)[7:0]``` | ```jmp 0x12``` | ```0x99 0x14```
+
+## Full Examples
+
+```
+#align 8
 
 load r1, {value: _ <= 0xff} -> 8'0x11 value[7:0]
 load r2, {value: _ <= 0xff} -> 8'0x12 value[7:0]
@@ -10,101 +137,8 @@ jnz  {address: _ <= 0xffff} -> 8'0x40 address[15:0]
 ret                         -> 8'0x50
 ```
 
-## Directives
-
-The file starts with a list of configuration directives, one per line.
-The possible directives are:
-
-- ```.align <bit_num>```  
-Sets the multiplier for addresses in the assembly language.  
-For example, if ```.align 8```, then the address 0x100 actually
-refers to bit number 0x800 in the output bit-string.
-This is usually the case for processors with 8-bit bytes. 
-Also, this is the bit alignment all rule productions must satisfy,
-i.e. all instruction boundaries must respect this alignment.
-So, if ```.align 8```, valid instruction sizes are 8 bits, 16 bits, 24 bits, and so on.
-
-## Rules
-
-Then comes a list of instruction-matching rules, one per line.  
-The assembler will read a source-code file line by line, selecting the first
-rule in the definition that matches, and outputting its binary representation.  
-A rule is written as ```pattern -> production```.
-
-### Rule Pattern
-
-The *pattern* defines whether a rule will match.  
-It is a sequence of either tokens or parameters, separated by a space.  
-- A *token* is any alphanumeric identifier or punctuation and only
-exact matches will be accepted during assembly. This is useful for
-instruction names and disambiguating punctuation.  
-For example, ```add``` or ```#```.
-- A *parameter* indicates that a variable expression will be accepted
-at that spot during assembly. It is written as ```{param_name}```.  
-    - There can be an optional constraint after the
-      parameter name, like ```{param_name: constraint}```. In this case,
-      the rule will only match if the expression satisfies the
-      constraint. Use an underscore as the expression value inside
-      the constraint, like ```{param_name: _ <= 0xff}```.
-    - If the given expression cannot be resolved on the first pass, such as
-      when using a label that will only be defined later, the rule is
-      selected regardless of constraint, and it is only used to verify
-      the argument on the second pass. This can be avoided by placing an
-      exclamation mark after the parameter name, like ```{param_name!}```
-      or ```{param_name! : _ <= 0xff}```. Parameters with an
-      exclamation mark will only match if the expression can be
-      resolved on the first pass. This is useful to create a list of similar
-      instructions differing only in parameter constraints, for the
-      purpose of selecting, for example, the instruction with smallest
-      output size (see [Cascading Example](#cascading-example)).
-
-### Rule Production
-
-The *production* is a sequence of bits that will be output. It is
-written as a sequence of expressions separated by a space.  
-It must have a fixed bit width.
-- For number literals (useful for opcodes), use explicitly-sized literals:
-a bit width, followed by a single quote, followed by the value (e.g. ```8'0x05```).
-- For arguments or operations, use a bit slice (e.g. ```param_name[15:0]``` or ```(1 + 2)[7:0]```).  
-A bit slice defines the leftmost and the rightmost 0-based bit index of the original value
-that will pass through, counting from the least significant bit.
-The indices are inclusive, so ```[7:0]``` will extract the lower 8 bits from the value.
-
-# Rule Examples
-
-With ```.align 8```:
-
-Rule | Used as | Output
------|---------|--------
-```load {a: _ <= 0xff} -> 8'0x55 a[7:0]``` | ```load 0xff``` | ```0x55 0xff```
-```load #{a: _ <= 0xff} -> 8'0x55 a[7:0]``` | ```load #0xff``` | ```0x55 0xff```
-```mov {a: _ <= 0xff} -> 8'0x77 a[7:0]``` | ```mov 0xff``` | ```0x77 0xff```
-```mov {a: _ <= 0xff} -> 8'0x77 a[15:0]``` | ```mov 0xff``` | ```0x77 0x00 0xff```
-```mov {a: _ <= 0xffff} -> 8'0x77 a[15:0]``` | ```mov 0x1234``` | ```0x77 0x12 0x34```
-```mov {a: _ <= 0xffff} -> 8'0x77 a[15:8]``` | ```mov 0x1234``` | ```0x77 0x12```
-```mov {a: _ <= 0xffff} -> 8'0x77 a[15:8] a[7:0]``` | ```mov 0x1234``` | ```0x77 0x12 0x34```
-```mov {a: _ <= 0xffff} -> 8'0x77 a[7:0] a[15:8]``` | ```mov 0x1234``` | ```0x77 0x34 0x12```
-```branch {a: _ <= 0xfd} -> 8'0x99 (a + 2)[7:0]``` | ```branch 0x12``` | ```0x99 0x14```
-
-# Cascading Example
-
-In the following example, the assembler will select the instruction
-with the smallest output size that can handle the given argument.
-If the argument cannot be resolved on the first pass, the last instruction
-will be selected regardless.
-
 ```
-.align 8
-
-mov a, {value!: _ <=     0xff} -> 8'0x10 value[ 7:0]
-mov a, {value!: _ <=   0xffff} -> 8'0x11 value[15:0]
-mov a, {value : _ <= 0xffffff} -> 8'0x12 value[23:0]
-```
-
-# Full Examples
-
-```
-.align 8
+#align 8
 
 ld  r1, {value!: _ <=     0xff}                   -> 8'0x10 value[ 7:0]
 ld  r1, {value!: _ <=   0xffff}                   -> 8'0x11 value[15:0]
@@ -116,7 +150,7 @@ jmp {address: _ <= 0xffffff}                      -> 8'0x40 address[23:0]
 ```
 
 ```
-.align 3
+#align 3
 
 lda #{value: _ <= 0b111}      -> 3'0b001 value[2:0]
 ldx #{value: _ <= 0b111}      -> 3'0b010 value[2:0]
