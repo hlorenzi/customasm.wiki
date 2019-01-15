@@ -33,7 +33,7 @@ easier to understand what is being produced:
 $ customasm main.asm -o main.bin -f hexdump
 ```
 
-Yet another option is to [use the online version](https://hlorenzi.github.io/customasm/webasm/),
+Yet another option is to [use the online version](https://hlorenzi.github.io/customasm/web/),
 which doesn't require any downloads, then copying and pasting the code above into the page,
 and hitting the "Assemble" button.
 
