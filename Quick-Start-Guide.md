@@ -1,5 +1,3 @@
-# Quick-Start Guide
-
 So, you want to write programs for that new microprocessor you've built,
 or that custom virtual machine you've created? We'll take a look at how
 to define your instruction set and then use it to assemble programs.
