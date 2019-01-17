@@ -23,14 +23,14 @@ hlt
 You can assemble this by running:
 
 ```
-$ customasm main.asm -o main.bin
+$ customasm main.asm
 ```
 
-You can also print the resulting binary to screen by running, which might make it
-easier to understand what is being produced:
+You can also print the resulting binary to screen, which might make it
+easier to understand what is being produced, by running:
 
 ```
-$ customasm main.asm -o main.bin -f hexdump
+$ customasm main.asm -f hexdump
 ```
 
 Yet another option is to [use the online version](https://hlorenzi.github.io/customasm/web/),
@@ -54,7 +54,7 @@ but you can also split them up into multiple files and use `#include`s.
 
 The `#cpudef` structure starts with a `#bits` declaration.
 This may be thought of as the **number of bits in a byte** for your particular CPU.
-So, while this is usually 8 for modern CPUs, you can really use any value, for some kind of esoteric machine.
+So, while this is usually 8 for modern CPUs, you can really use any value, if you have some kind of esoteric machine.
 The size of a byte impacts the address space of your machine:
 you won't be able to reference anything at a finer grain than a single byte.
 `customasm` will also use this value to verify the size of the binary representation
@@ -70,17 +70,18 @@ For example:
 {
     #bits 8
     
-    mov a, b -> 0x35
+    mov a, #b -> 0x35
 
     sub x, [hl] -> 0b11010001
 
-    add.gt r0, r3, r4 -> 0x46
+    add.gt r0, r3, r4, LSL #6 -> 0x46
 }
 ```
 
 For the binary representation, the way you write out values matter.
 Their size is derived from the number of digits given.
-So, for example, `0x0` is four bits long, since it's a single hexadecimal digit, and `0x000` is 12 bits long.
+So, for example, `0x0` is four bits long, since it's a single hexadecimal digit, and `0x001` is 12 bits long
+(which is to say that leading zeroes matter).
 In the example below, you can also see single-line comments, which start with a `;`.
 
 ```asm
@@ -91,8 +92,9 @@ In the example below, you can also see single-line comments, which start with a 
     ; a single-byte instruction
     mov a, b -> 0x35
 
-    ; a double-byte instruction
+    ; double-byte instructions
     add a, b -> 0x6834
+    sub a, b -> 0x0002
 }
 ```
 
@@ -109,7 +111,7 @@ You can also split up these values for visual aid by using the concatenation ope
 
     ; a double-byte instruction
     ; 8 bits + 4 bits + 4 bits = 16 bits
-    add a, b -> 0x68 @ 0x3 @ 0b1001
+    add a, b -> 0x08 @ 0x3 @ 0b1001
 }
 ```
 
