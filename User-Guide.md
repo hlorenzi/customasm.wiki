@@ -26,16 +26,17 @@ You can assemble this by running:
 $ customasm main.asm
 ```
 
-You can also print the resulting binary to screen, which might make it
+The command above will write a binary file to disk.
+You can also print the output to screen, which might make it
 easier to understand what is being produced, by running:
 
 ```
-$ customasm main.asm -f hexdump
+$ customasm main.asm -p
 ```
 
 Yet another option is to [use the online version](https://hlorenzi.github.io/customasm/web/),
-which doesn't require any downloads, then copying and pasting the code above into the page,
-and hitting the "Assemble" button.
+which doesn't require any downloads. You can copy and paste the code above into the page,
+and hit the "Assemble" button.
 
 After it is assembled, you should see three bytes' worth of code being output!
 `00 00 ff`, corresponding to the three-instruction program given.
