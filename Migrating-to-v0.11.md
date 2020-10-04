@@ -84,6 +84,11 @@ expression, and they'll be treated as UTF-8-encoded integers.
 - These directives have been converted to regular functions, able to be used in
 any expression. To get the old behavior, you can replace them by `#d incbin("file.bin")`, for example.
 
+## include
+
+- `#include` can now accept `..` to navigate up a folder, but it won't navigate out of the folder
+containing the initial file specified on the command-line.
+
 ## bankdef
 
 - You can now set the `#bits` directive for individual banks, otherwise they'll use
