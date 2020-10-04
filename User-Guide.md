@@ -49,15 +49,15 @@ There are two parts to this file:
 a `#ruledef` block defining your instruction set,
 and a list of actual instructions that form your actual program.
 You can see that the `#ruledef` lives in the same file as the rest of your program,
-but you can also split them up into multiple files using `#include` directives.
+but you can also split it up into multiple files using `#include` directives.
 
-## Defining the smallest addressable unit
+### Defining the smallest addressable unit
 
 You can start the file with a `#bits` directive, which defines the smallest
 addressable unit for your machine. The default is 8 if you don't specify it, which
 is the most common value for modern CPUs.
 
-### Defining a CPU
+### Defining an instruction set
 
 You should use a `#ruledef` block to list mnemonics and their binary representations.
 You can have as many `#ruledef` blocks as you need, so you can easily split up your declarations.
