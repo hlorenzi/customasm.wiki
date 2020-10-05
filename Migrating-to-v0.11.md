@@ -1,5 +1,3 @@
-# Migrating to v0.11
-
 ## General
 
 - The assembler now works in multiple iterations, attempting to resolve
