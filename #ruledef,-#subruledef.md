@@ -2,6 +2,7 @@ You should use a `#ruledef` block to define mnemonics and their binary represent
 You can have as many `#ruledef` blocks as you need, so you can easily split up your declarations.
 
 You can combine any number of letters, words, and punctuation for a given mnemonic.
+Mnemonics are also case-insensitive.
 For example, these are all valid patterns:
 
 ```asm
