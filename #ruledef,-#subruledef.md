@@ -145,7 +145,7 @@ instructions themselves. This is usually undesirable, so you can declare it as a
 }
 ```
 
-`#subruledef` has exactly the same semantics as the regular `#ruledef`, but disallows
+`#subruledef` has exactly the same syntax and semantics as the regular `#ruledef`, but disallows
 its mnemonics to be used as free-standing instructions.
 
 You can create complex and deep mnemonics with nested parameters:
