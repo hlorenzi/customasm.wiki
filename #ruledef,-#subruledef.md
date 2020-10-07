@@ -82,13 +82,22 @@ load a, (0x100 - 5) * 8
 
 You may also glue your parameter slot to a fixed token on the left, allowing you to easily
 accept things like the ARM registers (`r1`, `r2`, `r3`, and so on). By gluing your
-parameter slot, only unsigned decimal values can be accepted (so `r0x4` and `r(1 + 1)` are illegal).
+parameter slot, only unsigned decimal values can be accepted (so `r0x4` is illegal), but
+you can still unglue your arguments at the invocation site, to use more complex expressions.
 
 ```asm
 #ruledef
 {
     load r{reg_num}, {value} => 0x5 @ reg_num`4 @ value`8
 }
+
+; then you can use instructions like:
+load r1, 0x12
+load r2, 0x40 * 2
+
+; ungluing also works for more complex expressions:
+load r 0xc, 1
+load r (2 * 3), 0x99
 ```
 
 ### Typed parameters
