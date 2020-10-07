@@ -103,4 +103,76 @@ The following are the valid types, and you can replace `XX` with any number:
 | `sXX` | Signed values | `s8` will accept values from `-0x80` to `0x7f` |
 | `iXX` | Signed or unsigned values | `i8` will accept values from `-0x80` to `0xff` |
 
-*[to be finished...]*
+### Nested parameters
+
+Nested parameters match a part of the mnemonic against another `#ruledef` block.
+This is useful for creating named arguments, for example. Give your `#ruledef` blocks
+a name to be able to reference them:
+
+```asm
+#ruledef register
+{
+    a => 0x0
+    b => 0x1
+    c => 0x2
+}
+
+#ruledef
+{
+    load {r: register}, {value: i8} => 0x5 @ r @ value
+}
+
+; then you can use instructions like:
+load a, 0x12
+load b, 100
+load c, -1
+```
+
+Note that, by the previous example, you're also able to use `a`, `b`, or `c` directly as
+instructions themselves. This is usually undesirable, so you can declare it as a `#subruledef` instead:
+
+```asm
+#subruledef register
+{
+    a => 0x0
+    b => 0x1
+    c => 0x2
+}
+
+#ruledef
+{
+    load {r: register}, {value: i8} => 0x5 @ r @ value
+}
+```
+
+`#subruledef` has exactly the same semantics as the regular `#ruledef`, but disallows
+its mnemonics to be used as free-standing instructions.
+
+You can create complex and deep mnemonics with nested parameters:
+
+```asm
+#subruledef register
+{
+    a => 0x0
+    b => 0x1
+    c => 0x2
+}
+
+#subruledef source
+{
+    {immediate: i16} => 0xd @ immediate
+    mem[{address: i16}] => 0xe @ address
+    ptr[{r: register}] => 0xf @ r`16
+}
+
+#ruledef
+{
+    load {r: register}, {src: source} => 0x55 @ r @ src
+    add  {r: register}, {src: source} => 0x66 @ r @ src
+}
+
+; then you can use instructions like:
+load a, 0x12
+load b, mem[0xff00]
+add  c, ptr[b]
+```
