@@ -80,6 +80,17 @@ load a, 2 + 3 * 4
 load a, (0x100 - 5) * 8
 ```
 
+You may also glue your parameter slot to a fixed token on the left, allowing you to easily
+accept things like the ARM registers (`r1`, `r2`, `r3`, and so on). By gluing your
+parameter slot, only unsigned decimal values can be accepted (so `r0x4` and `r(1 + 1)` are illegal).
+
+```asm
+#ruledef
+{
+    load r{reg_num}, {value} => 0x5 @ reg_num`4 @ value`8
+}
+```
+
 ### Typed parameters
 
 You can give types to parameters, in order to automatically constrain their sizes.
