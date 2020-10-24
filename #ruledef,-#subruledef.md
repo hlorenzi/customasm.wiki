@@ -123,11 +123,15 @@ The following are the valid types, and you can replace `XX` with any number:
 | `sXX` | Signed values | `s8` will accept values from `-0x80` to `0x7f` |
 | `iXX` | Signed or unsigned values | `i8` will accept values from `-0x80` to `0xff` |
 
-### Nested parameters
+### Nested rule parameters
 
-Nested parameters match a part of the mnemonic against another `#ruledef` block.
-This is useful for creating named arguments, for example. Give your `#ruledef` blocks
-a name to be able to reference them:
+Nested rule parameters match a part of the mnemonic against another `#ruledef` block.
+This can be useful for creating named arguments, complex operands and addressing modes,
+or simply to cut back on repeating yourself when the same pattern appears multiple times
+across different mnemonics.
+
+Give your `#ruledef` blocks a name to be able to reference them,
+then use the name as the parameter type:
 
 ```asm
 #ruledef register
@@ -139,6 +143,8 @@ a name to be able to reference them:
 
 #ruledef
 {
+    ; here `r` is the parameter name, which is used on the binary representation side,
+    ; and `register` is the parameter type, referring to the #ruledef block above
     load {r: register}, {value: i8} => 0x5 @ r @ value
 }
 
@@ -166,9 +172,9 @@ instructions themselves. This is usually undesirable, so you can declare it as a
 ```
 
 `#subruledef` has exactly the same syntax and semantics as the regular `#ruledef`, but disallows
-its mnemonics to be used as free-standing instructions.
+its mnemonics to be used as freestanding instructions.
 
-You can create complex and deep mnemonics with nested parameters:
+You can create complex and deep mnemonics with nested rule parameters:
 
 ```asm
 #subruledef register
