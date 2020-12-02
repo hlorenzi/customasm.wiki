@@ -27,7 +27,7 @@ mechanism will attempt to resolve all the values.
 
 ```asm
 
-z = x * y ; `z` can reference labels that are declared after itself
+z = x * y ; `z` can reference labels that are only declared after itself
 
 x = 7
 y = 5
@@ -78,7 +78,7 @@ abc:
     ld .local ; references `abc.local`
     ld xyz.local
 .local:
-    jmp func
+    jmp xyz
 
 ; `abc` section ends here, at the next declaration of the same level
 xyz:
