@@ -3,6 +3,10 @@ You can have as many `#ruledef` blocks as you need, so you can easily split up y
 
 You can combine any number of letters, words, and punctuation for a given mnemonic.
 Mnemonics are also case-insensitive.
+
+Following the mnemonic, you must indicate the instruction's binary representation,
+separated from the former by a heavy arrow `=>`.
+
 For example, these are all valid patterns:
 
 ```asm
