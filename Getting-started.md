@@ -46,5 +46,5 @@ You can see that the `#ruledef` block lives in the same file as the actual progr
 Later on, you'll probably want to split it up the declarations into multiple files for organization,
 which you can do via `#include` directives.
 
-You should now check out the [[#ruledef page|Defining mnemonics — #ruledef, #subruledef]] for a description of all the features
+You may now want to check out the next page for a description of all the features
 available for creating mnemonics.
