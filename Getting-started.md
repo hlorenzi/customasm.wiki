@@ -43,7 +43,7 @@ After it is assembled, you should see three bytes' worth of code being output!
 `00 00 ff`, corresponding to the three-instruction program given.
 
 You can see that the `#ruledef` block lives in the same file as the actual program.
-Later on, you'll probably want to split it up the declarations into multiple files for organization,
+Later on, you'll probably want to split up the declarations into multiple files for organization,
 which you can do via `#include` directives.
 
 You may now want to check out the next page for a description of all the features
