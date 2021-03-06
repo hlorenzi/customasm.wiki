@@ -3,6 +3,8 @@
 You can use braces `{}` to create code blocks with
 a sequence of expressions.
 You can create and assign to local variables using `=`.
+There's no need for expression separators, but you can
+use a comma `,` if needed.
 The last expression in the block is automatically
 returned.
 
