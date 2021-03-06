@@ -1,5 +1,3 @@
-# Outputting data blocks — #d
-
 ## Sized Data Directive
 
 This directive copies a sequence of values verbatim to the output.
