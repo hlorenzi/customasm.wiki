@@ -84,3 +84,47 @@ pass, which can happen if you were using a label that will only be defined later
 `0` or a value from the previous pass are used.
 Further passes will refine the label value until it
 stops changing, and the final form of the instruction is chosen.
+
+## `asm` Blocks
+
+To reuse an instruction's binary code in another instruction,
+you can use `asm` blocks:
+
+```asm
+#ruledef
+{
+    mov {reg}, {value} => 0x11 @ reg`8 @ value`8
+    zero {reg} => asm { mov reg, 0 }
+}
+```
+
+In the above example, the `zero` instruction is really just an alias for
+moving zero into a register, so the instruction body just calls the other
+instruction with an `asm` block to avoid repetition.
+
+The `asm` block works just like any other expression, so you can, for example,
+use concatenation:
+
+```asm
+#ruledef
+{
+    mov {reg}, {value} => 0x11 @ reg`8 @ value`8
+    zero_all => asm { mov 0, 0 } @ asm { mov 1, 0 } @ asm { mov 2, 0 }
+}
+```
+
+Or, equivalently, you can put multiple instructions inside a single `asm` block,
+one per line:
+
+```asm
+#ruledef
+{
+    mov {reg}, {value} => 0x11 @ reg`8 @ value`8
+    zero_all => asm
+    {
+        mov 0, 0
+        mov 1, 0
+        mov 2, 0
+    }
+}
+```
