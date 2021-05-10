@@ -6,7 +6,7 @@ are placed into the output file.
 First, define one or more banks as follows:
 
 ```asm
-#bankdef "mybank"
+#bankdef mybank
 {
     #addr 0x8000
     #size 0x4000
@@ -24,7 +24,7 @@ This directive automatically switches to assembling at the newly defined bank, b
 you define more banks, you can switch between them with the following:
 
 ```asm
-#bank "mybank"
+#bank mybank
 ```
 
 When you switch banks, the assembler remembers the address where it left off,
@@ -75,7 +75,7 @@ directive). It also won't take up any space in the output file.
 If you define a bank with a `#fill` attribute such as the following:
 
 ```asm
-#bankdef "mybank"
+#bankdef mybank
 {
     #addr 0x8000
     #size 0x4000
