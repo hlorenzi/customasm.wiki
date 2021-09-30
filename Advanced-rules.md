@@ -46,10 +46,18 @@ For example:
 
 ## Rule Cascading
 
-When an instruction matches multiple rules, you can use
-`assert()` to select the best possible binary representation.
-Make sure the asserted conditions don't overlap, otherwise
-the assembler may throw an error.
+When an instruction matches multiple rules, the assembler will
+select the rule which produces the fewest number of bits. You
+can use this to have automatic selection of the smallest binary
+representation for a given instruction. If multiple matching
+rules produce the same number of bits, the assembler will throw
+an error.
+
+You can use `assert()` to guide the assembler on its selection.
+The assembler will safely disregard matching rules which fail
+assertions. If multiple rules still match, even after assertion
+filtering, the above-mentioned process kicks in, and the assembler
+will select the rule which produces the fewest number of bits.
 
 For example, we can write:
 
