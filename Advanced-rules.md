@@ -102,6 +102,25 @@ In the above example, the `zero` instruction is really just an alias for
 moving zero into a register, so the instruction body just calls the other
 instruction with an `asm` block to avoid repetition.
 
+Note that the `asm` block from the `zero` instruction has access to
+the `reg` argument, and passes its value on to the `mov` instruction.
+If the argument was typed as a *subrule* instead, you'd need to enclose
+this reference in braces `{}`:
+
+```asm
+#subruledef AorB
+{
+  a => 0xaa
+  b => 0xbb
+}
+
+#ruledef
+{
+    mov {reg: AorB}, {value} => 0x11 @ reg`8 @ value`8
+    zero {reg: AorB} => asm { mov {reg}, 0 }
+}
+```
+
 The `asm` block works just like any other expression, so you can, for example,
 use concatenation:
 
