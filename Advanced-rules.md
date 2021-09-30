@@ -44,7 +44,7 @@ For example:
 }
 ```
 
-## Rule Cascading
+## Multiple Match Resolution
 
 When an instruction matches multiple rules, the assembler will
 select the rule which produces the fewest number of bits. You
