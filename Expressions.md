@@ -1,0 +1,62 @@
+# Expressions
+
+## Literals
+
+- `123`, `0b111_010`, `0o137`, `0x4bf86`  
+Integer literals. Sizes are derived automatically from the
+given radix and digits, except for decimal literals, and
+leading zeroes matter in this regard. You can use an
+underscore `_` to visually separate digits.
+
+## Operators
+
+The following operators are listed in the order of the lowest precedence
+to the highest.
+
+- `?`, `? :` Binary and Ternary Conditional
+- `=` Assignment
+- `@` Concatenation
+- `||` Lazy Or
+- `&&` Lazy And
+- `==`, `!=`, `<`, `<=`, `>`, `>=` Relational
+- `|` Binary Or
+- `^` Binary Xor
+- `&` Binary And
+- `<<`, `>>` Binary Shifts
+- `+`, `-` Addition and Subtraction
+- `*`, `/`, `%` Multiplication, Division, and Modulo
+- `[hi:lo]` Slice
+- `´size` Slice shorthand
+- `!`, `-` Unary Not and Unary Negation
+
+You can also use [code blocks](Advanced-rules#code-blocks).
+
+## Predefined Variables
+
+- `$` or `pc`  
+The address of the current instruction or the current expression in a
+data directive.
+
+## Predefined Functions
+
+- `assert(condition)`  
+Generates an error when `condition` is false. Useful to [check for
+the validity of instruction arguments](Advanced-rules#assert), and also for
+[multiple-match resolution](Advanced-rules#multiple-match-resolution).
+
+- `incbin(relative_filename)`  
+Reads the given binary file and returns its contents as a sized integer.
+Useful with the unsized data directive for including existing binary files
+into your output, for example as `#d incbin("graphics.bin")`
+
+- `incbinstr(relative_filename)`  
+Reads the given text file, which should only contain the ASCII digits `0`
+and `1` (ignoring whitespace and underscores), and returns the interpreted
+binary value as a sized integer. Useful for including files generated
+from customasm with the `binstr` format.
+
+- `inchexstr(relative_filename)`  
+Reads the given text file, which should only contain the valid hexadecimal
+ASCII digits (ignoring whitespace and underscores), and returns the interpreted
+hexadecimal value as a sized integer. Useful for including files generated
+from customasm with the `hexstr` format.
