@@ -53,7 +53,9 @@ so they can also be output with data directives.
 The unsized `#d` version is especially useful here.
 
 Rust-like escape sequences and Unicode characters are available.
-The string is always encoded as UTF-8.
+The string is encoded as UTF-8 by default, but you can use the
+string encoding functions [described here](https://github.com/hlorenzi/customasm/wiki/Expressions#predefined-functions)
+to change the encoding.
 
 For example:
 
