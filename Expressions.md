@@ -29,7 +29,7 @@ to the highest.
 - `´size` Slice shorthand
 - `!`, `-` Unary Not and Unary Negation
 
-You can also use [code blocks](Advanced-rules#code-blocks).
+You can also use [code blocks](https://github.com/hlorenzi/customasm/wiki/Advanced-rules#code-blocks).
 
 ## Predefined Variables
 
@@ -46,8 +46,8 @@ For example: `le(0x1234)` or ```le(65000`16)```.
 
 - `assert(condition)`  
 Generates an error when `condition` is false. Useful to [check for
-the validity of instruction arguments](Advanced-rules#assert), and also for
-[multiple-match resolution](Advanced-rules#multiple-match-resolution).
+the validity of instruction arguments](https://github.com/hlorenzi/customasm/wiki/Advanced-rules#assert), and also for
+[multiple-match resolution](https://github.com/hlorenzi/customasm/wiki/Advanced-rules#multiple-match-resolution).
 
 - `utf8(str)`, `ascii(str)`, `utf16be(str)`, `utf16le(str)`, `utf32be(str)`, `utf32le(str)`  
 Reencodes the given string. For example, `utf16be("abc")` will give you `0x0061_0062_0063`.
