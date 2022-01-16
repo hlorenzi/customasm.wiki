@@ -49,6 +49,11 @@ Generates an error when `condition` is false. Useful to [check for
 the validity of instruction arguments](Advanced-rules#assert), and also for
 [multiple-match resolution](Advanced-rules#multiple-match-resolution).
 
+- `utf8(str)`, `ascii(str)`, `utf16be(str)`, `utf16le(str)`, `utf32be(str)`, `utf32le(str)`  
+Reencodes the given string. For example, `utf16be("abc")` will give you `0x0061_0062_0063`.
+The default string encoding is already `utf8`, so that function is usually redundant.
+For the `ascii` encoding, invalid codepoints are converted to `0x00`.
+
 - `incbin(relative_filename)`  
 Reads the given binary file and returns its contents as a sized integer.
 Useful with the unsized data directive for including existing binary files
