@@ -41,3 +41,29 @@ You can use `..` to go up a folder in the hierarchy. For example,
 you could use `#include "../../main.asm"`. It is prohibited to
 go up further and out of the folder where the base source file
 resides.
+
+## The `#once` directive
+
+You can prevent a file from being included twice (and from generating
+"duplicate declaration" errors) by inserting a `#once` directive.
+
+Following from the previous example:
+
+`main.asm`:
+```asm
+start:
+    lda 0x77
+
+#include "extra.asm"
+#include "extra.asm"
+```
+
+`extra.asm`:
+```asm
+#once
+
+jmp start
+```
+
+This will effectively only output a single instance
+of the `jmp start` instruction.
