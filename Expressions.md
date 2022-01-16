@@ -1,5 +1,3 @@
-# Expressions
-
 ## Literals
 
 - `123`, `0b111_010`, `0o137`, `0x4bf86`  
