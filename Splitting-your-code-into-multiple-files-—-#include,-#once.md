@@ -44,6 +44,8 @@ resides.
 
 ## The `#once` directive
 
+*From v0.11.13 onwards*
+
 You can prevent a file from being included twice (and from generating
 "duplicate declaration" errors) by inserting a `#once` directive.
 
