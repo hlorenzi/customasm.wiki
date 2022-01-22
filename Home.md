@@ -1,3 +1,5 @@
+[[Changelog]]
+
 1. [[Getting started]]
 1. [[Defining mnemonics — #ruledef, #subruledef]]
 1. [[Declaring labels and constants]]
