@@ -1,5 +1,7 @@
 # Declaring functions with `#fn`
 
+*From v0.11.14 onwards*
+
 Functions declared this way can be called from any
 expression contexts with simple syntax. This is different from
 `#ruledef` rules, which need to be wrapped into an `asm` block
