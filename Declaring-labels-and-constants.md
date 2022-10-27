@@ -49,7 +49,7 @@ mechanism will attempt to resolve all the addresses.
 
 #ruledef
 {
-    jmp {addr: i16} => 0x20 @ x
+    jmp {addr: i16} => 0x20 @ addr
 }
 
 start:
