@@ -1,3 +1,8 @@
+## v0.12.0
+
+- ***Breaking change***: Whitespace is now respected within rule patterns.
+- Adds the `decspace` and `hexspace` output formats.
+
 ## v0.11.14
 
 - Adds user-declared `#fn` functions. [Details here.](https://github.com/hlorenzi/customasm/wiki/Functions)
