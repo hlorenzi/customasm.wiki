@@ -2,6 +2,8 @@
 
 - ***Breaking change***: Whitespace is now respected within rule patterns.
 - Adds the `decspace` and `hexspace` output formats.
+- Removed the old sized-literal syntax with a standard quotation mark `'X`.
+New code should use backquote slices ``` `X ```.
 
 ## v0.11.14
 
