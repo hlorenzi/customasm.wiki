@@ -2,9 +2,11 @@
 
 - `123`, `0b111_010`, `0o137`, `0x4bf86`  
 Integer literals. Sizes are derived automatically from the
-given radix and digits, except for decimal literals, and
+given radix and digits (except for decimal literals), and
 leading zeroes matter in this regard. You can use an
-underscore `_` to visually separate digits.
+underscore `_` to visually separate digits. If you need to
+explicitly indicate a value's size, you can use the slice
+operator, as seen below.
 
 ## Operators
 
