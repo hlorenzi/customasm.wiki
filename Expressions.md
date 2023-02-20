@@ -41,7 +41,7 @@ data directive.
 
 - `le(value)`  
 Reverses the bytes of an integer, essentially performing little-endian encoding.
-It's important that the argument be sized with a multiple of 8 bits.
+It's important that the value have a size which is a multiple of 8 bits.
 For example: `le(0x1234)` or ```le(65000`16)```.
 
 - `assert(condition)`  
