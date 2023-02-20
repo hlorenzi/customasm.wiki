@@ -1,11 +1,11 @@
-You should use a `#ruledef` block to define mnemonics and their binary representations.
+You should use a `#ruledef` block to define mnemonics and their binary encodings.
 You can have as many `#ruledef` blocks as you need, so you can easily split up your declarations.
 
 You can combine any number of letters, words, and punctuation for a given mnemonic.
 Mnemonics are also case-insensitive.
 
-Following the mnemonic, you must indicate the instruction's binary representation,
-separated from the former by a heavy arrow `=>`.
+Following the mnemonic, separated by a heavy arrow `=>`,
+you must indicate the instruction's binary encoding.
 
 For example, these are all valid patterns:
 
@@ -22,11 +22,16 @@ For example, these are all valid patterns:
 }
 ```
 
-For the binary representation, the way you write out values matter.
+For the binary encoding, the way you express numeric values matter.
 Their size is derived from the number of digits given.
 
-So, for example, `0x0` is four bits long, since it's a single hexadecimal digit, and `0x001` is 12 bits long
-(which is to say: leading zeroes do matter).
+So, for example, `0x0` is four bits long, since it's a single hexadecimal digit, and `0x001` is 12 bits long —
+which is to say: leading zeroes do matter!
+
+If you want to use decimal values or explicitly express the size of a value, you can use
+the slice ``` `X ``` operator, as in ```255`8```.
+
+You can also use underscores `_` to help with readability.
 
 ```asm
 #ruledef
@@ -35,12 +40,12 @@ So, for example, `0x0` is four bits long, since it's a single hexadecimal digit,
     mov a, b => 0x35
 
     ; these instructions output 16 bits each
-    add a, b => 0x6834
-    sub a, b => 0x0002
+    add a, b => 0x68_34
+    sub a, b => 0x00_02
 }
 ```
 
-You can also split up these values for visual aid by using the concatenation operator `@`:
+You can also split up these values by using the concatenation operator `@`:
 
 ```asm
 #ruledef
@@ -65,13 +70,16 @@ you can add as many parameters as you want with `{}`:
 }
 ```
 
-This will allow the instruction to receive any kind of expression at that spot.
-The received value will be available for you to reference on the binary representation side,
-with the same name as declared between the `{}` on the mnemonic side.
+This will allow the instruction to receive any kind of expression at the spot marked with braces `{}`.
+The received value can then be referenced by name on the binary encoding side.
 
-Note that, when the argument used on the binary representation side, it was given a slice ``` `8```.
-This is because we aren't constraining what kinds of arguments we can receive, so the assembler
-can't guess a size for the value. The slice operator takes the lowest N bits of the value and
+Note that, when the argument was used on the binary encoding side, it had to be given a slice ``` `8 ```
+to truncate and explicitly indicate its size.
+This is because we aren't constraining what type of arguments we can receive, so the assembler
+will accept any size of value that's passed in, but it still needs the binary encoding to
+have an explicit size indicated. To avoid this, you can use typed parameters, as seen below.
+
+The slice operator takes the lowest N bits of the value and
 discards the rest. So here, the instruction will truncate the argument to 8 bits, and the
 instruction will output 16 bits as a whole.
 
@@ -86,8 +94,7 @@ load a, (0x100 - 5) * 8
 
 You may also glue your parameter slot to a fixed token on the left, allowing you to easily
 accept things like the ARM registers (`r1`, `r2`, `r3`, and so on). By gluing your
-parameter slot, only unsigned decimal values can be accepted (so `r0x4` is illegal), but
-you can still unglue your arguments at the invocation site, to use more complex expressions.
+parameter slot, only unsigned decimal values can be accepted (so `r0x4` is illegal).
 
 ```asm
 #ruledef
@@ -98,10 +105,6 @@ you can still unglue your arguments at the invocation site, to use more complex 
 ; then you can use instructions like:
 load r1, 0x12
 load r2, 0x40 * 2
-
-; ungluing also works for more complex expressions:
-load r 0xc, 1
-load r (2 * 3), 0x99
 ```
 
 ### Typed parameters
@@ -117,7 +120,8 @@ You can give types to parameters, in order to automatically constrain their size
 }
 ```
 
-A typed parameter automatically slices the received argument, so you don't have to yourself.
+A typed parameter automatically slices the received argument, truncating
+the values to the given sizes, so you don't have to do it yourself.
 It will also throw an error if you supply a value that's outside of its valid range.
 The following are the valid types, and you can replace `XX` with any number:
 
@@ -129,13 +133,10 @@ The following are the valid types, and you can replace `XX` with any number:
 
 ### Nested rule parameters
 
-Nested rule parameters match a part of the mnemonic against another `#ruledef` block.
+You can also use the name of another `#ruledef` block as the type for an instruction parameter.
 This can be useful for creating named arguments, complex operands and addressing modes,
 or simply to cut back on repeating yourself when the same pattern appears multiple times
 across different mnemonics.
-
-Give your `#ruledef` blocks a name to be able to reference them,
-then use the name as the parameter type:
 
 ```asm
 #ruledef register
@@ -147,7 +148,7 @@ then use the name as the parameter type:
 
 #ruledef
 {
-    ; here `r` is the parameter name, which is used on the binary representation side,
+    ; here `r` is the parameter name, which is used on the binary encoding side,
     ; and `register` is the parameter type, referring to the #ruledef block above
     load {r: register}, {value: i8} => 0x5 @ r @ value
 }
