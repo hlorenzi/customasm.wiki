@@ -34,6 +34,16 @@ y = 5
 
 ```
 
+***From v0.13.0 onwards:*** You can alternatively declare constants with `#const`.
+You can also use `#const(noemit)` to prevent a constant from being exported with
+one of the symbol output formats.
+
+```asm
+#const x = 7
+#const y = 5
+#const(noemit) z = x * y
+```
+
 ## Labels
 
 You can declare labels by using a colon `:`. All indentation is ignored and is only
