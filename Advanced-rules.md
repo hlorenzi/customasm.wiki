@@ -102,7 +102,7 @@ you can use `asm` blocks:
 #ruledef
 {
     mov {reg}, {value} => 0x11 @ reg`8 @ value`8
-    zero {reg} => asm { mov reg, 0 }
+    zero {reg} => asm { mov {reg}, 0 }
 }
 ```
 
@@ -112,8 +112,10 @@ instruction with an `asm` block to avoid repetition.
 
 Note that the `asm` block from the `zero` instruction has access to
 the `reg` argument, and passes its value on to the `mov` instruction.
-If the argument was typed as a *subrule* instead, you'd need to enclose
-this reference in braces `{}`:
+Before v0.13.0, you could access the `reg` value without using braces `{}`,
+but they're now required.
+
+This works even if the argument was typed as a *subrule* instead:
 
 ```asm
 #subruledef AorB
