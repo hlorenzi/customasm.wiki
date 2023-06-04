@@ -1,3 +1,12 @@
+## v0.13.0
+
+- A complete internal overhaul, this version enables speed-ups of up to 7x for big projects.
+- You can now use alternative-style number literals anywhere, such as `%0110` for binary literals, and `$12abcd` for hexadecimal literals.
+- You can specify multiple output formats for a single execution of the assembler, separated by `--`, such as `customasm main.asm -f binary -o main.bin -- -f symbols -o symbols.txt`.
+- Some format options have been extended with parameters, such as `-f annotated,base:8,group:3`.
+- You can now specify `--color=off` to disable colored output.
+- ***Breaking change***: The usage of some directives has changed. `#bits` and `#labelalign` should now only appear inside a `#bankdef` definition. `#noemit on` should be replaced by something like `#const(noemit) x = 0` at each affected constant declaration.
+
 ## v0.12.0
 
 - ***Breaking change***: Whitespace is now respected within rule patterns.
