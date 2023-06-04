@@ -64,6 +64,12 @@ For example:
 Similarly, the global `#labelalign` directive can also be overridden
 in specific banks.
 
+## Automatic label alignment
+
+You can specify `#labelalign X` to have every global label defined in that bank
+to be automatically aligned, as if `#align X` had been used immediately before each
+one.
+
 ## Non-Writable Banks
 
 If you define a bank without an `#outp` field, it will be treated as non-writable:
