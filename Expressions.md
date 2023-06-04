@@ -1,6 +1,6 @@
 ## Literals
 
-- Decimal literals: `123`,  
+- Decimal literals: `123`  
 - Binary literals: `0b111_010` (***From v0.13.0 onwards:*** you can also use `%111_010`)  
 - Octal literals: `0o137`  
 - Hexadecimal literals: `0x4bf86` (***From v0.13.0 onwards:*** you can also use `$4bf86`)  
