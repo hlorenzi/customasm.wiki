@@ -1,3 +1,5 @@
+> :warning: Using `#bits` on its own won't work in v0.13.0 onwards. Use it inside a `#bankdef` definition. See [[Working with banks — #bankdef, #bank]].
+
 The assembler keeps track of what the current *address* is, incrementing its value whenever enough
 bits are output. Labels get assigned the current address when you declare them.
 
