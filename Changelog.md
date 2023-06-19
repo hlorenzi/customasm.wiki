@@ -1,7 +1,7 @@
 ## v0.13.1
 
 - Adds the conditional compilation directives `#if`, `#elif`, and `#else`.
-- Adds constant defines via the command-line with `-d`.
+- Adds constant overwriting via the command-line with `-d`.
 - Makes it possible again to reference constants in `#bankdef` arguments.
 
 ## v0.13.0
