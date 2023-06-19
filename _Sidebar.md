@@ -11,3 +11,4 @@
 1. [[Advanced mnemonics, cascading, and deferred resolution — assert()|Advanced-rules]]
 1. [[Available expression operators and functions — incbin(), incbinstr(), inchexstr()|Expressions]]
 1. [[Functions — #fn|Functions]]
+1. [[Conditional Compilation — #if, #elif, #else|Conditional-compilation]]
