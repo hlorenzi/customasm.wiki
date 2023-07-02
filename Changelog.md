@@ -1,3 +1,7 @@
+## v0.13.2
+
+- Fixes certain errors not being caught by the assembler, one related to ruledef-typed parameters, and another one to `asm` blocks.
+
 ## v0.13.1
 
 - Adds the conditional compilation directives `#if`, `#elif`, and `#else`.
