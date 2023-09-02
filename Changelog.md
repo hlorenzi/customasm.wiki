@@ -1,3 +1,7 @@
+## v0.13.3
+
+- Fixes a bad interaction between `#include` and `#once`, where the resulting AST would be incorrect.
+
 ## v0.13.2
 
 - Fixes certain errors not being caught by the assembler, one related to ruledef-typed parameters, and another one to `asm` blocks.
