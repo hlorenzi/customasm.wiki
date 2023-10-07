@@ -1,3 +1,7 @@
+## v0.13.4
+
+- Fixes the optimized instruction matcher algorithm, used by default, which was incorrectly rejecting short instructions with "glued" parameters.
+
 ## v0.13.3
 
 - Fixes a bad interaction between `#include` and `#once`, where the resulting AST would be incorrect.
