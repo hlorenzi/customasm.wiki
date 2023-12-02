@@ -29,7 +29,8 @@ So, for example, `0x0` is four bits long, since it's a single hexadecimal digit,
 which is to say: leading zeroes do matter!
 
 If you want to use decimal values or explicitly express the size of a value, you can use
-the slice ``` `X ``` operator, as in ```255`8```.
+the slice ``` `X ``` operator, as in ```255`8```.  
+The slice operator works unrestricted with any value for the size, like ``` `3 ``` or ``` `19 ```.
 
 You can also use underscores `_` to help with readability.
 
@@ -72,6 +73,12 @@ you can add as many parameters as you want with `{}`:
 
 This will allow the instruction to receive any kind of expression at the spot marked with braces `{}`.
 The received value can then be referenced by name on the binary encoding side.
+
+It's recommended that the parameters of an instruction be separated by an unambiguous token, like
+a comma, especially when there are multiple `{}` expression parameters in sequence. The expression parser
+is greedy, and you might run into problems if it can't distinguish between [two different arguments] and
+[one argument with two expression terms]. For example, in `load {a} {b}`, the parser will recognize
+`load 4 -7` as an invocation with a single expression argument `4 - 7` and will fail to match.
 
 Note that, when the argument was used on the binary encoding side, it had to be given a slice ``` `8 ```
 to truncate and explicitly indicate its size.
