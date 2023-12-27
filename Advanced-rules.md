@@ -44,6 +44,23 @@ For example:
 }
 ```
 
+You can also pass a custom message as the optional second argument,
+which will be shown on the error message in case the assert fails:
+
+```asm
+#ruledef
+{
+    ; from the 6502 instruction set
+    bpl {addr} =>
+    {
+        reladdr = addr - $ - 2
+        assert(reladdr <=  0x7f, "branch target is too far")
+        assert(reladdr >= !0x7f, "branch target is too far")
+        0x10 @ reladdr`8
+    }
+}
+```
+
 ## Multiple Match Resolution
 
 When an instruction matches multiple rules, the assembler will
