@@ -1,3 +1,11 @@
+## v0.13.5 - 2024 Jan 20
+
+- Reimplements the token-walker lexical analyzer to allow tokens to be split and reinterpreted, mostly useful in `asm` blocks, when an argument is passed down "verbatim" to a sub-rule.
+- Adds the `strlen()` function to get the UTF-8 byte count of a string.
+- Adds optional range arguments to the `incbin()`, `inchexstr()`, and `incbinstr()` functions.
+- Adds the `tcgame` output format, compatible with the "Turing Complete" game.
+- Adds the `addr_unit` parameter to the `intelhex` output format.
+
 ## v0.13.4
 
 - Fixes the optimized instruction matcher algorithm, used by default, which was incorrectly rejecting short instructions with "glued" parameters.
