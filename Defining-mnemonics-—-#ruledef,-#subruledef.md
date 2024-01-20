@@ -99,9 +99,9 @@ load a, 2 + 3 * 4
 load a, (0x100 - 5) * 8
 ```
 
-You may also glue your parameter slot to a fixed token on the left, allowing you to easily
-accept things like the ARM registers (`r1`, `r2`, `r3`, and so on). By gluing your
-parameter slot, only unsigned decimal values can be accepted (so `r0x4` is illegal).
+You may also "glue" your parameter slot to a fixed token on the left, by not placing
+any whitespace between them, which allows you to easily accept things like the
+ARM registers (`r1`, `r2`, `r3`, and so on).
 
 ```asm
 #ruledef
@@ -112,6 +112,10 @@ parameter slot, only unsigned decimal values can be accepted (so `r0x4` is illeg
 ; then you can use instructions like:
 load r1, 0x12
 load r2, 0x40 * 2
+
+; you may even use more complex expressions,
+; although the syntax might start to get confusing:
+load r3 + 3, 0x40 * 2 ; same as if it used `r6`
 ```
 
 ### Typed parameters
