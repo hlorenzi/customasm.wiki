@@ -115,7 +115,9 @@ load r2, 0x40 * 2
 
 ; you may even use more complex expressions,
 ; although the syntax might start to get confusing:
+load r0xc, 0x40 * 2 ; same as if it used `r12`
 load r3 + 3, 0x40 * 2 ; same as if it used `r6`
+load r(4 + 4), 0x40 * 2 ; same as if it used `r8`
 ```
 
 ### Typed parameters
