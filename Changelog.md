@@ -1,3 +1,7 @@
+## v0.13.6 - 2024 May 31
+
+- Makes it so instruction arguments are parsed both with and without the "lookahead character" to increase flexibility and enable more instructions to parse without conflict. (See for example [#203](https://github.com/hlorenzi/customasm/issues/203))
+
 ## v0.13.5 - 2024 Jan 20
 
 - Reimplements the token-walker lexical analyzer to allow tokens to be split and reinterpreted, mostly useful in `asm` blocks, when an argument is passed down "verbatim" to a sub-rule.
