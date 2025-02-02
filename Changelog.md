@@ -1,3 +1,12 @@
+## v0.13.8 - 2025 Feb 1
+
+- Allows labels inside `asm` blocks ([#115](https://github.com/hlorenzi/customasm/issues/115)).
+- Adds the `#assert` directive outside of expression contexts.
+- Fixes the `intelhex` output format to not ignore output zeroes ([#210](https://github.com/hlorenzi/customasm/issues/210)).
+- Fixes the `#align` directive to take into account the current bank's start address ([#213](https://github.com/hlorenzi/customasm/issues/213)).
+- Improves the `#include` directive's relative file navigation algorithm ([#215](https://github.com/hlorenzi/customasm/issues/215)).
+- Fixes empty subrule patterns not being recognized at the end of an instruction ([#216](https://github.com/hlorenzi/customasm/issues/216)).
+
 ## v0.13.7 - 2024 Jun 30
 
 - Fixes a regression in the instruction matcher ([#204](https://github.com/hlorenzi/customasm/issues/204)).
