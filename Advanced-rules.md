@@ -186,7 +186,7 @@ one per line:
 ```asm
 #ruledef
 {
-    load r{reg}, {addr} => 0x11 @ reg`8 @ addr`8
+    load r{reg}, {addr} => 0x11 @ reg`8 @ addr`16
     beq {addr} => 0x22 @ addr`16
     complex => asm
     {
