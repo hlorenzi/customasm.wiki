@@ -182,7 +182,7 @@ one per line:
 }
 ```
 
-**From v0.13.8 onwards:** `asm` blocks can now include labels (which don't leak to outside code):
+***From v0.13.8 onwards:*** `asm` blocks can now include labels (which don't leak to outside code):
 ```asm
 #ruledef
 {
