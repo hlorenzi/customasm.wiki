@@ -61,6 +61,13 @@ which will be shown on the error message in case the assert fails:
 }
 ```
 
+There is also a static assert directive, which will completely stop the assembling process
+with an error in case the condition fails:
+```asm
+x = 1 + 1
+#assert x == 2
+```
+
 ## Multiple Match Resolution
 
 When an instruction matches multiple rules, the assembler will
