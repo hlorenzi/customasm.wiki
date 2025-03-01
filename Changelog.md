@@ -1,3 +1,7 @@
+## v0.13.9 - 2025 Feb 17
+
+- Adds the `sizeof()` built-in function.
+
 ## v0.13.8 - 2025 Feb 1
 
 - Allows labels inside `asm` blocks ([#115](https://github.com/hlorenzi/customasm/issues/115)).
