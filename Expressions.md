@@ -29,8 +29,8 @@ to the highest.
 - `<<`, `>>` Binary Shifts
 - `+`, `-` Addition and Subtraction
 - `*`, `/`, `%` Multiplication, Division, and Modulo
-- `[hi:lo]` Slice
-- `´size` Slice shorthand
+- `x[hi:lo]` Slice
+- ```x`size``` Slice shorthand
 - `!`, `-` Unary Not and Unary Negation
 
 You can also use [code blocks](https://github.com/hlorenzi/customasm/wiki/Advanced-rules#code-blocks).
@@ -41,7 +41,13 @@ You can also use [code blocks](https://github.com/hlorenzi/customasm/wiki/Advanc
 The address of the current instruction or the current expression in a
 data directive.
 
-## Predefined Functions
+## Built-in Functions
+
+- `sizeof(value)`  
+Returns the definite size of the value in bits. Values have definite sizes
+when created from a sized literal (binary, octal, and hexadecimal literals, and string literals),
+or when sliced.
+For example: `sizeof(0x012) == 12` or ```sizeof((1 + 1)`8) == 8```.
 
 - `le(value)`  
 Reverses the bytes of an integer, essentially performing little-endian encoding.
