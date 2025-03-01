@@ -181,3 +181,20 @@ one per line:
     }
 }
 ```
+
+**From v0.13.8 onwards:** `asm` blocks can now include labels (which don't leak to outside code):
+```asm
+#ruledef
+{
+    load r{reg}, {addr} => 0x11 @ reg`8 @ addr`8
+    beq {addr} => 0x22 @ addr`16
+    complex => asm
+    {
+        load r1, 0xf000
+        beq wasZero
+        load r2, 0xeeee
+        wasZero:
+        load r3, 0xabcd
+    }
+}
+```
