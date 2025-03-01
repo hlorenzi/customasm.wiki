@@ -35,7 +35,7 @@ to the highest.
 
 You can also use [code blocks](https://github.com/hlorenzi/customasm/wiki/Advanced-rules#code-blocks).
 
-## Predefined Variables
+## Built-in Variables
 
 - `$` or `pc`  
 The address of the current instruction or the current expression in a
