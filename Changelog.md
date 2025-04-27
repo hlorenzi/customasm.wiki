@@ -1,3 +1,7 @@
+## v0.13.10 - 2025 Apr 27
+
+- Fixes `asm` blocks erroring out if using deferred constants/labels.
+
 ## v0.13.9 - 2025 Feb 17
 
 - Adds the `sizeof()` built-in function.
