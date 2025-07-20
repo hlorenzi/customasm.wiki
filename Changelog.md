@@ -1,3 +1,9 @@
+## v0.13.11 - 2025 Jul 20
+
+- Adds the `list` output format, which allows for greater customization options (see [usage help](https://github.com/hlorenzi/customasm/blob/main/src/usage_help.md#formats)).
+- Removes the `vergen` build dependency.
+- Adds standard files and an example for Game Boy support.
+
 ## v0.13.10 - 2025 Apr 27
 
 - Fixes `asm` blocks erroring out if using deferred constants/labels.
