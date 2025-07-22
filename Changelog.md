@@ -2,7 +2,7 @@
 
 - Adds the `list` output format, which allows for greater customization options (see [usage help](https://github.com/hlorenzi/customasm/blob/main/src/usage_help.md#formats)).
 - Removes the `vergen` build dependency.
-- Adds standard files and an example for Game Boy support.
+- Adds standard files and an example for Game Boy support ([#222](https://github.com/hlorenzi/customasm/pull/222)).
 
 ## v0.13.10 - 2025 Apr 27
 
