@@ -29,7 +29,7 @@ to the highest.
 - `<<`, `>>` Binary Shifts
 - `+`, `-` Addition and Subtraction
 - `*`, `/`, `%` Multiplication, Division, and Modulo
-- `x[hi:lo]` Slice
+- `x[hi:lo]` Slice (Verilog-style)
 - ```x`size``` Slice shorthand
 - `!`, `-` Unary Not and Unary Negation
 
@@ -48,6 +48,11 @@ Returns the definite size of the value in bits. Values have definite sizes
 when created from a sized literal (binary, octal, and hexadecimal literals, and string literals),
 or when sliced.
 For example: `sizeof(0x012) == 12` or ```sizeof((1 + 1)`8) == 8```.
+
+- `bankof(label)`  
+Returns a reference to the bank the given label belongs to.
+See [the page on banks](https://github.com/hlorenzi/customasm/wiki/Working-with-banks-%E2%80%94-%23bankdef,-%23bank#the-bankof-built-in-function)
+for more information.
 
 - `le(value)`  
 Reverses the bytes of an integer, essentially performing little-endian encoding.
