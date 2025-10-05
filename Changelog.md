@@ -1,6 +1,6 @@
 ## v0.13.12 - 2025 Oct 4
 
-- Adds support for `struct{}` in expression contexts that make it possible to pass around compound values. (Details in the Wiki to come soon.)
+- Adds support for `struct{}` in expression contexts that make it possible to pass around compound values (see [the Wiki](https://github.com/hlorenzi/customasm/wiki/Expressions#struct-literals)).
 - Adds the `bankof()` built-in function ([#225](https://github.com/hlorenzi/customasm/pull/225)).
 - Makes double-quote usage optional in format options expecting strings, for convenience in shell environments. Useful for the `list` output format.
 - Adds more options to the `annotated` output format. ([#227](https://github.com/hlorenzi/customasm/pull/227)).
