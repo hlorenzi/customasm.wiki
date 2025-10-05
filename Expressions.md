@@ -1,4 +1,4 @@
-## Literals
+## Integer literals
 
 - Decimal literals: `123`  
 - Binary literals: `0b111_010` (***From v0.13.0 onwards:*** you can also use `%111_010`)  
@@ -12,11 +12,23 @@ underscore `_` to visually separate digits. If you need to
 explicitly indicate a value's size, you can use the slice
 operator, as seen below.
 
-- Struct literals: `struct { x = 123, y = 456 }`
+## Struct literals
 
-Structs are useful to pass multiple values around. It's always copied and
-passed by value. You currently can't mutate its contents. You can read its
-fields by using dot notation: `my_struct.x`
+***From v0.13.12 onwards:*** `struct { x = 123, y = 456 }`
+
+Structs are useful to pass multiple values around. A struct is always copied and
+passed by value. You currently can't mutate its contents after creation.
+You can read its fields by using dot notation:
+
+```asm
+#const my_struct = struct {
+    x = 123
+    y = 456
+}
+
+#d16 my_struct.x
+#d16 my_struct.y
+```
 
 ## Operators
 
