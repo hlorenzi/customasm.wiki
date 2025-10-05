@@ -20,7 +20,7 @@ that it can hold `0x4000` addresses.
 
 Also, it specifies that the output bits should be
 placed starting at position `8 * 0x10` in the output file (as in, `0x10` 8-bit bytes from
-the beginning of the file). Currently, `#outp` is specified in bits, but that may change in the future.
+the beginning of the file). Currently, `outp` is specified in bits, but that may change in the future.
 
 The `bits` field specifies the minimum addressable unit in this bank -- each addressable
 location will contain this many bits. This field is optional and defaults to `8`, the
