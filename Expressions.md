@@ -5,12 +5,18 @@
 - Octal literals: `0o137`  
 - Hexadecimal literals: `0x4bf86` (***From v0.13.0 onwards:*** you can also use `$4bf86`)  
 
-Integer literals. Sizes are derived automatically from the
+Sizes are derived automatically from the
 given radix and digits (except for decimal literals), and
 leading zeroes matter in this regard. You can use an
 underscore `_` to visually separate digits. If you need to
 explicitly indicate a value's size, you can use the slice
 operator, as seen below.
+
+- Struct literals: `struct { x = 123, y = 456 }`
+
+Structs are useful to pass multiple values around. It's always copied and
+passed by value. You currently can't mutate its contents. You can read its
+fields by using dot notation: `my_struct.x`
 
 ## Operators
 
