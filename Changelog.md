@@ -1,3 +1,11 @@
+## v0.13.13 - 2026 Jan 4
+
+- Adds the `--legacy=off` command-line option, which makes all built-in names require a `$` prefix (such as `$le`, `$assert`, `$incbin`, and so on) to prepare for a possible future breaking-change. The default is `--legacy=on` for now, which keeps current behavior, and setting it `off` lets you opt in to the new behavior early ([#230](https://github.com/hlorenzi/customasm/pull/230)).
+- Errors out if you try to declare new symbols with reserved built-in names.
+- Optimizes variadic instruction matching ([#229](https://github.com/hlorenzi/customasm/pull/229)).
+- Adds special parsing for literal integers in glued parameter positions in instructions ([#235](https://github.com/hlorenzi/customasm/pull/235)).
+- Indicates if a binary or annotated output will be padded with zeroes ([#236](https://github.com/hlorenzi/customasm/pull/236)).
+
 ## v0.13.12 - 2025 Oct 4
 
 - Adds support for `struct{}` in expression contexts that make it possible to pass around compound values (see [the Wiki](https://github.com/hlorenzi/customasm/wiki/Expressions#struct-literals)).
