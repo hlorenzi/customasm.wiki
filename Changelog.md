@@ -5,6 +5,7 @@
 - Optimizes variadic instruction matching ([#229](https://github.com/hlorenzi/customasm/pull/229)).
 - Adds special parsing for literal integers in glued parameter positions in instructions ([#235](https://github.com/hlorenzi/customasm/pull/235)).
 - Indicates if a binary or annotated output will be padded with zeroes ([#236](https://github.com/hlorenzi/customasm/pull/236)).
+- Allows `:` in instruction patterns ([#234](https://github.com/hlorenzi/customasm/pull/234)).
 
 ## v0.13.12 - 2025 Oct 4
 
