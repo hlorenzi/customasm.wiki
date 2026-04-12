@@ -1,3 +1,9 @@
+## v0.14.0 - 2026 Apr 12
+
+- Makes `--legacy=off` the default option, which makes all built-in names require a `$` prefix (such as `$le`, `$assert`, `$incbin`, and so on). `--legacy=on` can still be passed as an option if desired.
+- Optimizes the assembly process's iterations, which speeds up many use-cases, especially regarding recursive `asm` blocks.
+- Removes the type distinction for string literals, which are now interpreted as integers directly, enabling more ergonomic usage in expressions and comparisons.
+
 ## v0.13.13 - 2026 Jan 4
 
 - Adds the `--legacy=off` command-line option, which makes all built-in names require a `$` prefix (such as `$le`, `$assert`, `$incbin`, and so on) to prepare for a possible future breaking-change. The default is `--legacy=on` for now, which keeps current behavior, and setting it `off` lets you opt in to the new behavior early ([#230](https://github.com/hlorenzi/customasm/pull/230)).
