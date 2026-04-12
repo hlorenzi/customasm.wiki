@@ -75,5 +75,5 @@ start:
 0x6: cc 00 03
 ```
 
-Note that the value passed to `#align` is specified in address units, completely
+Note that the value passed to `#res` is specified in address units, completely
 dependant on the current bank's `bits` setting.
