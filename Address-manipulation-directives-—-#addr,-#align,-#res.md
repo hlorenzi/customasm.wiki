@@ -43,7 +43,7 @@ loop:
 ```
 
 Note that the value passed to `#align` is specified in bits, disregarding
-the current `#bits` setting.
+the current bank's `bits` setting.
 
 ## Reserve directive
 
@@ -74,3 +74,6 @@ start:
 0x4: 10 77
 0x6: cc 00 03
 ```
+
+Note that the value passed to `#align` is specified in address units, completely
+dependant on the current bank's `bits` setting.
