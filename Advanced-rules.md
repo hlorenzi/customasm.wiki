@@ -25,7 +25,7 @@ For example:
 ## Assert
 
 Asserts can be used in a code block to validate and reject certain
-instruction arguments. If the condition given to `assert()`
+instruction arguments. If the condition given to `$assert()`
 turns out to be false, an error is thrown.
 
 For example:
@@ -37,8 +37,8 @@ For example:
     bpl {addr} =>
     {
         reladdr = addr - $ - 2
-        assert(reladdr <=  0x7f)
-        assert(reladdr >= !0x7f)
+        $assert(reladdr <=  0x7f)
+        $assert(reladdr >= !0x7f)
         0x10 @ reladdr`8
     }
 }
@@ -54,14 +54,14 @@ which will be shown on the error message in case the assert fails:
     bpl {addr} =>
     {
         reladdr = addr - $ - 2
-        assert(reladdr <=  0x7f, "branch target is too far")
-        assert(reladdr >= !0x7f, "branch target is too far")
+        $assert(reladdr <=  0x7f, "branch target is too far")
+        $assert(reladdr >= !0x7f, "branch target is too far")
         0x10 @ reladdr`8
     }
 }
 ```
 
-There is also a static assert directive, which will completely stop the assembling process
+There is also a static assert directive, which will completely stop the assembly process
 with an error in case the condition fails:
 ```asm
 x = 1 + 1
@@ -77,7 +77,7 @@ representation for a given instruction. If multiple matching
 rules produce the same number of bits, the assembler will throw
 an error.
 
-You can use `assert()` to guide the assembler on its selection.
+You can use `$assert()` to guide the assembler on its selection.
 The assembler will safely disregard matching rules which fail
 assertions. If multiple rules still match, even after assertion
 filtering, the above-mentioned process kicks in, and the assembler
@@ -90,22 +90,22 @@ For example, we can write:
 {
     mov {value} =>
     {
-        assert(value >= 0)
-        assert(value <= 0xff)
+        $assert(value >= 0)
+        $assert(value <= 0xff)
         0x10 @ value`8
     }
 
     mov {value} =>
     {
-        assert(value >= 0x100)
-        assert(value <= 0xffff)
+        $assert(value >= 0x100)
+        $assert(value <= 0xffff)
         0x11 @ value`16
     }
 
     mov {value} =>
     {
-        assert(value >= 0x10000)
-        assert(value <= 0xffffff)
+        $assert(value >= 0x10000)
+        $assert(value <= 0xffffff)
         0x12 @ value`24
     }
 }
@@ -136,8 +136,6 @@ instruction with an `asm` block to avoid repetition.
 
 Note that the `asm` block from the `zero` instruction has access to
 the `reg` argument, and passes its value on to the `mov` instruction.
-Before v0.13.0, you could access the `reg` value without using braces `{}`,
-but they're now required.
 
 This works even if the argument was typed as a *subrule* instead:
 
@@ -173,8 +171,7 @@ one per line:
 #ruledef
 {
     mov {reg}, {value} => 0x11 @ reg`8 @ value`8
-    zero_all => asm
-    {
+    zero_all => asm {
         mov 0, 0
         mov 1, 0
         mov 2, 0
@@ -182,14 +179,13 @@ one per line:
 }
 ```
 
-***From v0.13.8 onwards:*** `asm` blocks can now include labels (which don't leak to outside code):
+`asm` blocks can include labels (which don't leak to outside code):
 ```asm
 #ruledef
 {
     load r{reg}, {addr} => 0x11 @ reg`8 @ addr`16
     beq {addr} => 0x22 @ addr`16
-    complex => asm
-    {
+    complex => asm {
         load r1, 0xf000
         beq wasZero
         load r2, 0xeeee
