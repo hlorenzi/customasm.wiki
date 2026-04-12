@@ -72,10 +72,10 @@ If you define a bank with a `fill` field such as the following:
 field, the assembler may truncate the output file to only the used bits and
 ignore leftover space.
 
-## The `bankof()` built-in function
+## The `$bankof()` built-in function
 
 You can access information about a bank in expression contexts by using
-a `bankof()` call. You can supply a label as an argument or the current address `$`.
+a `$bankof()` call. You can supply a label as an argument or the current address `$`.
 
 ```asm
 #bankdef mybank
@@ -86,17 +86,17 @@ a `bankof()` call. You can supply a label as an argument or the current address 
 }
 
 label:
-    #d bankof(label).addr
-    #d bankof(label).outp
-    #d bankof(label).size   ; The bank size in address units
-    #d bankof(label).size_b ; The bank size in bits
-    #d bankof(label).bits
+    #d $bankof(label).addr
+    #d $bankof(label).outp
+    #d $bankof(label).size   ; The bank size in address units
+    #d $bankof(label).size_b ; The bank size in bits
+    #d $bankof(label).bits
 ```
 
 ## Custom data
 
 You can specify a `data` field to hold arbitrary data that you can access
-later through `bankof()`.
+later through `$bankof()`.
 
 ```asm
 #bankdef mybank
@@ -108,7 +108,7 @@ later through `bankof()`.
 }
 
 label:
-    #d bankof(label).data ; this will output 0x7777
+    #d $bankof(label).data ; this will output 0x7777
 ```
 
 A `struct` expression might be useful if you need to hold more than
@@ -127,5 +127,5 @@ one value:
 }
 
 label:
-    #d bankof(label).data.lucky_number ; this will output 0x7777
+    #d $bankof(label).data.lucky_number ; this will output 0x7777
 ```
