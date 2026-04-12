@@ -100,11 +100,8 @@ load a, (0x100 - 5) * 8
 ```
 
 You may also "glue" your parameter slot to a fixed token on the left, by not placing
-any whitespace between them, which allows you to easily accept things like the
-ARM registers (`r1`, `r2`, `r3`, and so on).
-
-***Before v0.13.5:*** Only unsigned decimal literals were allowed as the argument to
-a glued parameter slot. No complex expressions were allowed.
+any whitespace between them, which allows you to easily accept things like 
+ARM-style registers (`r1`, `r2`, `r3`, and so on).
 
 ```asm
 #ruledef
@@ -116,8 +113,8 @@ a glued parameter slot. No complex expressions were allowed.
 load r1, 0x12
 load r2, 0x40 * 2
 
-; you may even use more complex expressions,
-; although the syntax might start to get confusing:
+; you are allowed to use more complex expressions,
+; though the syntax might start to get confusing:
 load r0xc, 0x40 * 2 ; same as if it used `r12`
 load r3 + 3, 0x40 * 2 ; same as if it used `r6`
 load r(4 + 4), 0x40 * 2 ; same as if it used `r8`
