@@ -1,3 +1,7 @@
+## v0.14.1 - 2026 Apr 13
+
+- Fixes a regression introduced with the previous version's new optimizations ([#246](https://github.com/hlorenzi/customasm/pull/246)).
+
 ## v0.14.0 - 2026 Apr 12
 
 - Makes `--legacy=off` the default option, which makes all built-in names require a `$` prefix (such as `$le`, `$assert`, `$incbin`, and so on). `--legacy=on` can still be passed as an option if desired.
