@@ -1,3 +1,8 @@
+## v0.14.2 - 2026 Sep 7
+
+- Fixes some use-cases of the `#bank` directive when combined with conditional compilation `#if`s.
+- Adds the `logisim24`, `logisim32`, `logisim64`, and `relative-symbols` output formats ([#248](https://github.com/hlorenzi/customasm/pull/248) and [#249](https://github.com/hlorenzi/customasm/pull/249)).
+
 ## v0.14.1 - 2026 Apr 13
 
 - Fixes a regression introduced with the previous version's new optimizations ([#246](https://github.com/hlorenzi/customasm/pull/246)).
